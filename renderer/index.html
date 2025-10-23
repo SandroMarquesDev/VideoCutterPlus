@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Clipper - Editor de Vídeos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎬 Video Clipper</h1>
+      <div class="header-actions">
+        <button id="selectVideoBtn" class="btn btn-primary">📁 Selecionar Vídeo</button>
+        <button id="exportBtn" class="btn btn-success" disabled>🚀 Exportar Clipes</button>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="left-panel">
+        <div class="section">
+          <h3>⚙️ Configurações</h3>
+          
+          <div class="config-group">
+            <label>Proporção:</label>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="aspectRatio" value="horizontal" checked>
+                Horizontal (16:9)
+              </label>
+              <label>
+                <input type="radio" name="aspectRatio" value="vertical">
+                Vertical (9:16)
+              </label>
+              <label>
+                <input type="radio" name="aspectRatio" value="square">
+                Quadrado (1:1)
+              </label>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label>Modo de Ajuste:</label>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="cropMode" value="crop" checked>
+                🎨 Crop (Preenche cortando)
+              </label>
+              <label>
+                <input type="radio" name="cropMode" value="fit">
+                📐 Fit (Ajusta com bordas)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>✂️ Cortes</h3>
+          <p class="hint">Formato: 00:00:10 - 00:00:30 | Título do Clipe</p>
+          <textarea id="cutsInput" placeholder="00:00:10 - 00:00:30 | Título 1&#10;00:00:45 - 00:01:00 | Título 2"></textarea>
+          <button id="parseCutsBtn" class="btn btn-secondary">Processar Cortes</button>
+          
+          <div id="clipsList" class="clips-list"></div>
+        </div>
+
+        <div class="section">
+          <h3>💧 Marca d'água</h3>
+          <div class="config-group">
+            <label>Tipo:</label>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="watermarkType" value="none" checked>
+                Nenhuma
+              </label>
+              <label>
+                <input type="radio" name="watermarkType" value="text">
+                Texto
+              </label>
+              <label>
+                <input type="radio" name="watermarkType" value="image">
+                Imagem
+              </label>
+            </div>
+          </div>
+          
+          <div id="watermarkTextConfig" class="watermark-config" style="display: none;">
+            <input type="text" id="watermarkText" placeholder="Digite o texto da marca d'água">
+            <select id="watermarkPosition">
+              <option value="bottom-right">Inferior Direito</option>
+              <option value="top-left">Superior Esquerdo</option>
+            </select>
+          </div>
+          
+          <div id="watermarkImageConfig" class="watermark-config" style="display: none;">
+            <button id="selectWatermarkImageBtn" class="btn btn-secondary">Selecionar Imagem</button>
+            <div id="watermarkImagePreview"></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>📝 Textos Extras</h3>
+          <div id="extraTextsList"></div>
+          <button id="addExtraTextBtn" class="btn btn-secondary">+ Adicionar Texto</button>
+        </div>
+      </div>
+
+      <div class="center-panel">
+        <div class="preview-section">
+          <h3>👁️ Preview</h3>
+          <div class="video-container">
+            <video id="videoPlayer" controls></video>
+            <canvas id="previewCanvas"></canvas>
+          </div>
+          
+          <div class="timeline-controls">
+            <button id="prevClipBtn" class="btn btn-small" disabled>◀ Anterior</button>
+            <span id="currentClipInfo">Selecione um clipe</span>
+            <button id="nextClipBtn" class="btn btn-small" disabled>Próximo ▶</button>
+          </div>
+          
+          <div class="video-info" id="videoInfo"></div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="section">
+          <h3>📋 Clipes Processados</h3>
+          <div id="processedClipsList" class="processed-clips"></div>
+        </div>
+        
+        <div class="section">
+          <h3>📊 Status de Exportação</h3>
+          <div id="exportStatus" class="export-status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
