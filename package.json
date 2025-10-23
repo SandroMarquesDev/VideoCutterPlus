@@ -1,0 +1,23 @@
+{
+  "name": "video-clipper",
+  "version": "1.0.0",
+  "description": "Aplicação desktop para cortar vídeos longos em clipes curtos com preview em tempo real",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "video",
+    "editor",
+    "ffmpeg"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^38.4.0",
+    "ffmpeg-static": "^5.2.0",
+    "fluent-ffmpeg": "^2.1.3"
+  }
+}
