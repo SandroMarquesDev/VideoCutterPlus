@@ -23,8 +23,13 @@ name = "Electron App"
 author = "agent"
 
 [workflows.workflow.metadata]
-outputType = "vnc"
+outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "./start.sh"
+args = "npm start"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
